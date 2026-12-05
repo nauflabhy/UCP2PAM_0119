@@ -62,3 +62,41 @@ fun KatalogDetailScreen(
                 }
             )
         }
+
+    ) { padding ->
+        Box(
+            Modifier
+                .fillMaxSize()
+                .padding(padding)
+        ) {
+            when (val s = detailState) {
+                is UiState.Loading -> LoadingView()
+                is UiState.Error -> ErrorView(
+                    message = stringResource(s.messageRes),
+                    onRetry = { viewModel.loadDetail(id) }
+                )
+                is UiState.Success -> {
+                    DetailContent(katalog = s.data)
+
+                    if (showDeleteDialog) {
+                        AlertDialog(
+                            onDismissRequest = { showDeleteDialog = false },
+                            title = { Text(stringResource(R.string.delete_title)) },
+                            text = {
+                                Text(stringResource(R.string.delete_message, s.data.nama))
+                            },
+                            confirmButton = {
+                                TextButton(onClick = {
+                                    showDeleteDialog = false
+                                    viewModel.delete(id)
+                                }) { Text(stringResource(R.string.action_delete)) }
+                            },
+                            dismissButton = {
+                                TextButton(onClick = { showDeleteDialog = false }) {
+                                    Text(stringResource(R.string.action_cancel))
+                                }
+                            }
+                        )
+                    }
+                }
+            }
