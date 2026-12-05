@@ -100,3 +100,10 @@ fun KatalogDetailScreen(
                     }
                 }
             }
+
+            if (isDeleting) {
+                LinearProgressIndicator(Modifier.fillMaxWidth())
+            }
+        }
+    }
+}
