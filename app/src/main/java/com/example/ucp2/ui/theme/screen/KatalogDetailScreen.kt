@@ -107,3 +107,41 @@ fun KatalogDetailScreen(
         }
     }
 }
+
+@Composable
+private fun DetailContent(katalog: Katalog) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(dimensionResource(R.dimen.screen_padding))
+    ) {
+        Text(
+            text = katalog.nama,
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold
+        )
+        Spacer(Modifier.height(dimensionResource(R.dimen.space_md)))
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            elevation = CardDefaults.cardElevation(dimensionResource(R.dimen.card_elevation))
+        ) {
+            Column(Modifier.padding(dimensionResource(R.dimen.space_md))) {
+                DetailRow(stringResource(R.string.label_jenis), katalog.jenis)
+                DetailRow(stringResource(R.string.label_harga), formatRupiah(katalog.harga))
+                DetailRow(
+                    stringResource(R.string.label_tanggal_lahir),
+                    katalog.tanggalLahir ?: "-"
+                )
+                DetailRow(
+                    stringResource(R.string.label_status),
+                    stringResource(
+                        if (katalog.status == "terjual") R.string.status_terjual
+                        else R.string.status_tersedia
+                    )
+                )
+            }
+        }
+    }
+}
