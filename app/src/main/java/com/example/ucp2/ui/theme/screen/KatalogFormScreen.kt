@@ -42,3 +42,17 @@ fun KatalogFormScreen(
             prefilled = true
         }
     }
+
+    LaunchedEffect(actionState) {
+        if (actionState is UiState.Success) {
+            viewModel.resetAction()
+            onSaved()
+        }
+    }
+
+    LaunchedEffect(actionError) {
+        actionError?.let {
+            snackbarHostState.showSnackbar(it)
+            viewModel.resetAction()
+        }
+    }
