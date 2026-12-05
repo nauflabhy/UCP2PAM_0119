@@ -24,3 +24,27 @@ fun LoginScreen(
             onLoginSuccess()
         }
     }
+
+    LaunchedEffect(errorMessage) {
+        errorMessage?.let {
+            snackbarHostState.showSnackbar(it)
+            viewModel.resetLoginState()
+        }
+    }
+
+    fun validate(): Boolean {
+        emailError = when {
+            email.isBlank() -> context.getString(
+                R.string.error_required, context.getString(R.string.label_email)
+            )
+            !Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches() ->
+                context.getString(R.string.error_email_invalid)
+            else -> null
+        }
+        passwordError = if (password.isBlank()) {
+            context.getString(
+                R.string.error_required, context.getString(R.string.label_password)
+            )
+        } else null
+        return emailError == null && passwordError == null
+    }
