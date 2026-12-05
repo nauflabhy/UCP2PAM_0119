@@ -69,3 +69,157 @@ fun KatalogFormScreen(
             context.getString(R.string.error_date_invalid) else null
         return listOf(namaError, jenisError, hargaError, tanggalError).all { it == null }
     }
+
+    Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        stringResource(
+                            if (isEdit) R.string.hewan_edit_title else R.string.hewan_add_title
+                        )
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back)
+                        )
+                    }
+                }
+            )
+        }
+    ) { padding ->
+        Box(
+            Modifier
+                .fillMaxSize()
+                .padding(padding)
+        ) {
+            if (isEdit && !prefilled) {
+                when (val s = detailState) {
+                    is UiState.Error -> ErrorView(
+                        message = stringResource(s.messageRes),
+                        onRetry = { id?.let(viewModel::loadDetail) }
+                    )
+                    else -> LoadingView()
+                }
+            } else {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .padding(dimensionResource(R.dimen.screen_padding)),
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.space_sm)
+                    )
+                ) {
+                    OutlinedTextField(
+                        value = nama,
+                        onValueChange = { nama = it; namaError = null },
+                        label = { Text(stringResource(R.string.label_nama)) },
+                        singleLine = true,
+                        isError = namaError != null,
+                        supportingText = { namaError?.let { Text(it) } },
+                        enabled = !isSaving,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = jenis,
+                        onValueChange = { jenis = it; jenisError = null },
+                        label = { Text(stringResource(R.string.label_jenis)) },
+                        singleLine = true,
+                        isError = jenisError != null,
+                        supportingText = { jenisError?.let { Text(it) } },
+                        enabled = !isSaving,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = harga,
+                        onValueChange = { harga = it.filter(Char::isDigit); hargaError = null },
+                        label = { Text(stringResource(R.string.label_harga)) },
+                        singleLine = true,
+                        isError = hargaError != null,
+                        supportingText = { hargaError?.let { Text(it) } },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        enabled = !isSaving,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = tanggalLahir,
+                        onValueChange = { tanggalLahir = it; tanggalError = null },
+                        label = { Text(stringResource(R.string.label_tanggal_lahir)) },
+                        singleLine = true,
+                        isError = tanggalError != null,
+                        supportingText = { tanggalError?.let { Text(it) } },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        enabled = !isSaving,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    Text(
+                        text = stringResource(R.string.label_status),
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(
+                            selected = status == "tersedia",
+                            onClick = { status = "tersedia" },
+                            label = { Text(stringResource(R.string.status_tersedia)) },
+                            enabled = !isSaving
+                        )
+                        FilterChip(
+                            selected = status == "terjual",
+                            onClick = { status = "terjual" },
+                            label = { Text(stringResource(R.string.status_terjual)) },
+                            enabled = !isSaving
+                        )
+                    }
+
+                    Spacer(Modifier.height(dimensionResource(R.dimen.space_md)))
+                    Button(
+                        onClick = {
+                            if (validate()) {
+                                viewModel.save(
+                                    Katalog(
+                                        id = id,
+                                        nama = nama.trim(),
+                                        jenis = jenis.trim(),
+                                        tanggalLahir = tanggalLahir.trim().ifBlank { null },
+                                        harga = harga.toInt(),
+                                        status = status
+                                    )
+                                )
+                            }
+                        },
+                        enabled = !isSaving,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(dimensionResource(R.dimen.button_height))
+                    ) {
+                        if (isSaving) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(dimensionResource(R.dimen.icon_size)),
+                                strokeWidth = 2.dp
+                            )
+                        } else {
+                            Text(stringResource(R.string.action_save))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun isValidDate(value: String): Boolean {
+    if (!Regex("""\d{4}-\d{2}-\d{2}""").matches(value)) return false
+    return try {
+        SimpleDateFormat("yyyy-MM-dd", Locale.US)
+            .apply { isLenient = false }
+            .parse(value) != null
+    } catch (e: ParseException) {
+        false
+    }
+}
