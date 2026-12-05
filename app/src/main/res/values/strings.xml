@@ -1,3 +1,65 @@
 <resources>
     <string name="app_name">UCP2</string>
+
+    <!-- Umum -->
+    <string name="action_save">Simpan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_add">Tambah</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_retry">Coba Lagi</string>
+    <string name="action_logout">Keluar</string>
+    <string name="loading">Memuat…</string>
+
+    <!-- Login -->
+    <string name="login_title">Selamat Datang</string>
+    <string name="login_subtitle">Masuk untuk mengelola ternakmu</string>
+    <string name="login_button">Masuk</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="show_password">Tampilkan password</string>
+    <string name="hide_password">Sembunyikan password</string>
+    <string name="login_success">Login berhasil</string>
+    <string name="login_failed">Login gagal. Periksa email dan password.</string>
+
+    <!-- Daftar hewan -->
+    <string name="hewan_list_title">Daftar Hewan</string>
+    <string name="search_hint">Cari nama atau jenis hewan</string>
+    <string name="hewan_empty">Belum ada data hewan</string>
+    <string name="hewan_search_empty">Hewan tidak ditemukan</string>
+    <string name="add_hewan">Tambah hewan</string>
+
+    <!-- Detail -->
+    <string name="hewan_detail_title">Detail Hewan</string>
+    <string name="label_id">ID</string>
+
+    <!-- Form -->
+    <string name="hewan_add_title">Tambah Hewan</string>
+    <string name="hewan_edit_title">Edit Hewan</string>
+    <string name="label_nama">Nama</string>
+    <string name="label_jenis">Jenis</string>
+    <string name="label_harga">Harga (Rp)</string>
+    <string name="label_tanggal_lahir">Tanggal Lahir (YYYY-MM-DD)</string>
+    <string name="label_status">Status</string>
+    <string name="status_tersedia">Tersedia</string>
+    <string name="status_terjual">Terjual</string>
+
+    <!-- Validasi -->
+    <string name="error_required">%1$s wajib diisi</string>
+    <string name="error_email_invalid">Format email tidak valid</string>
+    <string name="error_harga_invalid">Harga harus berupa angka lebih dari 0</string>
+    <string name="error_date_invalid">Format tanggal harus YYYY-MM-DD</string>
+
+    <!-- Dialog hapus -->
+    <string name="delete_title">Hapus Hewan</string>
+    <string name="delete_message">Yakin ingin menghapus %1$s? Data tidak dapat dikembalikan.</string>
+
+    <!-- Pesan hasil dan error -->
+    <string name="msg_create_success">Data berhasil ditambahkan</string>
+    <string name="msg_update_success">Data berhasil diperbarui</string>
+    <string name="msg_delete_success">Data berhasil dihapus</string>
+    <string name="error_network">Tidak dapat terhubung ke server. Periksa koneksi.</string>
+    <string name="error_session_expired">Sesi berakhir. Silakan login kembali.</string>
+    <string name="error_unknown">Terjadi kesalahan. Coba lagi.</string>
 </resources>
