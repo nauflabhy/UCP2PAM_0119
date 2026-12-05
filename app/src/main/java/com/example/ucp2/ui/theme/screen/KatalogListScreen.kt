@@ -19,3 +19,24 @@ fun KatalogListScreen(
         val s = state
         if (s is UiState.Error && s.messageRes == R.string.error_session_expired) onLogout()
     }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.hewan_list_title)) },
+                actions = {
+                    IconButton(onClick = onLogout) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.Logout,
+                            contentDescription = stringResource(R.string.action_logout)
+                        )
+                    }
+                }
+            )
+        },
+        floatingActionButton = {
+            FloatingActionButton(onClick = onAddClick) {
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_hewan))
+            }
+        }
+    )
