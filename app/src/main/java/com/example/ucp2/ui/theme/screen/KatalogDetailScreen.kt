@@ -145,3 +145,15 @@ private fun DetailContent(katalog: Katalog) {
         }
     }
 }
+
+@Composable
+private fun DetailRow(label: String, value: String) {
+    Column(Modifier.padding(vertical = dimensionResource(R.dimen.space_sm))) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Text(text = value, style = MaterialTheme.typography.bodyLarge)
+    }
+}
