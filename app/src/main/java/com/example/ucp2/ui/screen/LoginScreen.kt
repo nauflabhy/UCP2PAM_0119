@@ -1,4 +1,4 @@
-package com.example.ucp2.ui.theme.screen
+package com.example.ucp2.ui.screen
 
 import android.util.Patterns
 import androidx.compose.foundation.layout.*
