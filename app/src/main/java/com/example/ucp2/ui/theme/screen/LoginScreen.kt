@@ -48,3 +48,61 @@ fun LoginScreen(
         } else null
         return emailError == null && passwordError == null
     }
+
+    Scaffold(snackbarHost = { SnackbarHost(snackbarHostState) }) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(dimensionResource(R.dimen.screen_padding)),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = stringResource(R.string.login_title),
+                style = MaterialTheme.typography.headlineLarge,
+                textAlign = TextAlign.Center
+            )
+            Spacer(Modifier.height(dimensionResource(R.dimen.space_sm)))
+            Text(
+                text = stringResource(R.string.login_subtitle),
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center
+            )
+            Spacer(Modifier.height(dimensionResource(R.dimen.space_xl)))
+
+            OutlinedTextField(
+                value = email,
+                onValueChange = { email = it; emailError = null },
+                label = { Text(stringResource(R.string.label_email)) },
+                singleLine = true,
+                isError = emailError != null,
+                supportingText = { emailError?.let { Text(it) } },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                enabled = !isLoading,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(Modifier.height(dimensionResource(R.dimen.space_sm)))
+
+            OutlinedTextField(
+                value = password,
+                onValueChange = { password = it; passwordError = null },
+                label = { Text(stringResource(R.string.label_password)) },
+                singleLine = true,
+                isError = passwordError != null,
+                supportingText = { passwordError?.let { Text(it) } },
+                visualTransformation = if (passwordVisible) VisualTransformation.None
+                else PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                trailingIcon = {
+                    IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                        Icon(
+                            imageVector = if (passwordVisible) Icons.Default.VisibilityOff
+                            else Icons.Default.Visibility,
+                            contentDescription = stringResource(
+                                if (passwordVisible) R.string.hide_password
+                                else R.string.show_password
+                            )
+                        )
+                    }
+                },
