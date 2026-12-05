@@ -106,3 +106,27 @@ fun LoginScreen(
                         )
                     }
                 },
+                enabled = !isLoading,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(Modifier.height(dimensionResource(R.dimen.space_lg)))
+
+            Button(
+                onClick = { if (validate()) viewModel.login(email.trim(), password) },
+                enabled = !isLoading,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(dimensionResource(R.dimen.button_height))
+            ) {
+                if (isLoading) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(dimensionResource(R.dimen.icon_size)),
+                        strokeWidth = 2.dp
+                    )
+                } else {
+                    Text(stringResource(R.string.login_button))
+                }
+            }
+        }
+    }
+}
