@@ -56,3 +56,16 @@ fun KatalogFormScreen(
             viewModel.resetAction()
         }
     }
+
+    fun required(labelRes: Int) =
+        context.getString(R.string.error_required, context.getString(labelRes))
+
+    fun validate(): Boolean {
+        namaError = if (nama.isBlank()) required(R.string.label_nama) else null
+        jenisError = if (jenis.isBlank()) required(R.string.label_jenis) else null
+        hargaError = if ((harga.toIntOrNull() ?: 0) <= 0)
+            context.getString(R.string.error_harga_invalid) else null
+        tanggalError = if (tanggalLahir.isNotBlank() && !isValidDate(tanggalLahir.trim()))
+            context.getString(R.string.error_date_invalid) else null
+        return listOf(namaError, jenisError, hargaError, tanggalError).all { it == null }
+    }
