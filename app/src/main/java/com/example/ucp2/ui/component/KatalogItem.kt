@@ -1,4 +1,4 @@
-package com.example.ucp2.ui.theme.component
+package com.example.ucp2.ui.component
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
