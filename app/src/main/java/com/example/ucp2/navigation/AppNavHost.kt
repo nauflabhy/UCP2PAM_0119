@@ -14,6 +14,7 @@ import com.example.ucp2.ui.screen.KatalogDetailScreen
 import com.example.ucp2.ui.screen.KatalogFormScreen
 import com.example.ucp2.ui.screen.KatalogListScreen
 import com.example.ucp2.ui.screen.LoginScreen
+import com.example.ucp2.ui.screen.RegisterScreen
 import com.example.ucp2.viewmodel.AuthViewModel
 import com.example.ucp2.viewmodel.KatalogViewModel
 import com.example.ucp2.viewmodel.ViewModelFactory
@@ -73,6 +74,16 @@ fun AppNavHost(
                 }
             )
         }
+
+        // ---------- REGISTER ----------
+        composable(Routes.Register.route) {
+            RegisterScreen(
+                viewModel = authViewModel,
+                onRegisterSuccess = { navController.popBackStack() },   // kembali ke login
+                onBackToLogin = { navController.popBackStack() }
+            )
+        }
+
         // ---------- DAFTAR ----------
         composable(Routes.KatalogList.route) {
             val vm: KatalogViewModel = viewModel(factory = factory)
