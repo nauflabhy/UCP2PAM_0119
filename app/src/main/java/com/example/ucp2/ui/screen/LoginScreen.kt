@@ -152,6 +152,11 @@ fun LoginScreen(
                     Text(stringResource(R.string.login_button))
                 }
             }
+
+            Spacer(Modifier.height(dimensionResource(R.dimen.space_sm)))
+            TextButton(onClick = onRegisterClick, enabled = !isLoading) {
+                Text(stringResource(R.string.go_to_register))
+            }
         }
     }
 }
