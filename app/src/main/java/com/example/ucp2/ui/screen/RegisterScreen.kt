@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -51,7 +52,7 @@ fun RegisterScreen(
     LaunchedEffect(registerState) {
         if (registerState is UiState.Success) {
             viewModel.resetRegisterState()
-            Toast.makeText(context, context.getString(R.string.register_success), Toast.LENGTH_LONG).show()
+            Toast.makeText(context, R.string.register_success, Toast.LENGTH_LONG).show()
             onRegisterSuccess()
         }
     }
@@ -170,8 +171,6 @@ fun RegisterScreen(
             Button(
                 onClick = {
                     if (validate()) {
-                        // Email disamakan ke huruf kecil agar cocok dengan hasil
-                        // normalizeEmail() di backend dan tidak bermasalah saat login.
                         viewModel.register(
                             username = username.trim(),
                             email = email.trim().lowercase(),
