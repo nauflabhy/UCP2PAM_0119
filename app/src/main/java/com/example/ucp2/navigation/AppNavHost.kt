@@ -67,10 +67,12 @@ fun AppNavHost(
                         popUpTo(Routes.Login.route) { inclusive = true }
                         launchSingleTop = true
                     }
+                },
+                onRegisterClick = {                      // <-- BARU
+                    navController.navigate(Routes.Register.route)
                 }
             )
         }
-
         // ---------- DAFTAR ----------
         composable(Routes.KatalogList.route) {
             val vm: KatalogViewModel = viewModel(factory = factory)
