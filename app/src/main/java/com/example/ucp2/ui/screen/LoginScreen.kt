@@ -18,6 +18,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.ucp2.R
 import com.example.ucp2.viewmodel.AuthViewModel
@@ -26,7 +27,8 @@ import com.example.ucp2.viewmodel.UiState
 @Composable
 fun LoginScreen(
     viewModel: AuthViewModel,
-    onLoginSuccess: () -> Unit
+    onLoginSuccess: () -> Unit,
+    onRegisterClick: () -> Unit      // <-- BARU
 ) {
     val context = LocalContext.current
     val loginState by viewModel.loginState.collectAsStateWithLifecycle()
