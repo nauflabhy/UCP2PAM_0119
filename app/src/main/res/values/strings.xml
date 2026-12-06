@@ -12,6 +12,19 @@
     <string name="action_logout">Keluar</string>
     <string name="loading">Memuat…</string>
 
+    <!-- Register -->
+    <string name="register_title">Buat Akun</string>
+    <string name="register_subtitle">Daftar untuk mulai mengelola ternakmu</string>
+    <string name="register_button">Daftar</string>
+    <string name="label_username">Username</string>
+    <string name="go_to_register">Belum punya akun? Daftar</string>
+    <string name="go_to_login">Sudah punya akun? Masuk</string>
+    <string name="register_success">Registrasi berhasil. Silakan login.</string>
+    <string name="register_failed">Registrasi gagal. Email atau username mungkin sudah digunakan.</string>
+    <string name="error_username_min">Username minimal 3 karakter</string>
+    <string name="error_username_space">Username tidak boleh mengandung spasi</string>
+    <string name="error_password_min">Password minimal 8 karakter</string>
+
     <!-- Login -->
     <string name="login_title">Selamat Datang</string>
     <string name="login_subtitle">Masuk untuk mengelola ternakmu</string>
