@@ -4,6 +4,8 @@ sealed class Routes(val route: String) {
 
     data object Login : Routes("login")
 
+    data object Register : Routes("register")
+
     data object KatalogList : Routes("katalog_list")
 
     data object KatalogDetail : Routes("katalog_detail/{id}") {
