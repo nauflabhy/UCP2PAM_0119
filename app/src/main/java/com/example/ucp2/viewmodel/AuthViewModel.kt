@@ -43,6 +43,34 @@ class AuthViewModel(
         }
     }
 
+    // ---------- REGISTER ----------
+    private val _registerState = MutableStateFlow<UiState<Unit>?>(null)
+    val registerState: StateFlow<UiState<Unit>?> = _registerState.asStateFlow()
+
+    fun register(username: String, email: String, password: String) {
+        if (_registerState.value is UiState.Loading) return
+
+        viewModelScope.launch {
+            _registerState.value = UiState.Loading
+            _registerState.value = try {
+                authRepository.register(username, email, password)
+                UiState.Success(Unit)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: HttpException) {
+                // 400 = email/username sudah dipakai atau validasi backend gagal
+                if (e.code() == 400) UiState.Error(R.string.register_failed)
+                else UiState.Error(R.string.error_unknown)
+            } catch (e: Exception) {
+                UiState.Error(e.toErrorRes())
+            }
+        }
+    }
+
+    fun resetRegisterState() {
+        _registerState.value = null
+    }
+
     fun resetLoginState() {
         _loginState.value = null
     }
